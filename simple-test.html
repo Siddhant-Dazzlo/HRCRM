@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Simple Test</h1>
+        <div id="output"></div>
+        <button class="btn btn-primary" onclick="testFunction()">Test Function</button>
+    </div>
+
+    <script>
+        function testFunction() {
+            document.getElementById('output').innerHTML = '<div class="alert alert-success">JavaScript is working!</div>';
+        }
+
+        // Test if core modules load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded');
+            
+            // Try to load the core modules
+            const script1 = document.createElement('script');
+            script1.src = 'assets/js/core/data.js';
+            script1.onload = function() {
+                console.log('Data.js loaded');
+                if (window.hrCRMData) {
+                    document.getElementById('output').innerHTML += '<div class="alert alert-info">Data module loaded</div>';
+                }
+            };
+            script1.onerror = function() {
+                document.getElementById('output').innerHTML += '<div class="alert alert-danger">Data.js failed to load</div>';
+            };
+            document.head.appendChild(script1);
+
+            const script2 = document.createElement('script');
+            script2.src = 'assets/js/core/auth.js';
+            script2.onload = function() {
+                console.log('Auth.js loaded');
+                if (window.hrCRMAuth) {
+                    document.getElementById('output').innerHTML += '<div class="alert alert-info">Auth module loaded</div>';
+                }
+            };
+            script2.onerror = function() {
+                document.getElementById('output').innerHTML += '<div class="alert alert-danger">Auth.js failed to load</div>';
+            };
+            document.head.appendChild(script2);
+        });
+    </script>
+</body>
+</html>
+

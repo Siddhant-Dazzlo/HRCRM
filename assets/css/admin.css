@@ -1,0 +1,375 @@
+/* Admin Portal Specific Styles */
+
+/* Admin Color Scheme */
+:root {
+    --admin-primary: #4e73df;
+    --admin-success: #1cc88a;
+    --admin-info: #36b9cc;
+    --admin-warning: #f6c23e;
+    --admin-danger: #e74a3b;
+}
+
+/* Admin Navigation */
+.navbar-admin {
+    background-color: var(--admin-primary) !important;
+}
+
+/* Admin Dashboard Cards */
+.admin-kpi-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Admin Charts */
+.admin-chart-container {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+/* Admin Tables */
+.admin-table {
+    background: white;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.admin-table th {
+    background-color: var(--admin-primary);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.8rem;
+    padding: 1rem 0.75rem;
+}
+
+.admin-table td {
+    padding: 0.75rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+.admin-table tbody tr:hover {
+    background-color: rgba(78, 115, 223, 0.05);
+}
+
+/* Admin Action Buttons */
+.admin-action-btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+    border-radius: 0.25rem;
+    margin: 0 0.125rem;
+}
+
+/* Admin Status Indicators */
+.admin-status-indicator {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+}
+
+.admin-status-active {
+    background-color: var(--admin-success);
+}
+
+.admin-status-pending {
+    background-color: var(--admin-warning);
+}
+
+.admin-status-inactive {
+    background-color: var(--admin-danger);
+}
+
+/* Admin Form Styles */
+.admin-form-section {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    margin-bottom: 2rem;
+}
+
+.admin-form-section h5 {
+    color: var(--admin-primary);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--admin-primary);
+}
+
+/* Admin Modal Styles */
+.admin-modal .modal-header {
+    background-color: var(--admin-primary);
+    color: white;
+    border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.admin-modal .modal-header .btn-close {
+    filter: invert(1);
+}
+
+/* Admin Sidebar */
+.admin-sidebar {
+    background: linear-gradient(180deg, #f8f9fc 0%, #e3e6f0 100%);
+}
+
+.admin-sidebar .nav-link {
+    color: #5a5c69;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.admin-sidebar .nav-link:hover {
+    color: var(--admin-primary);
+    background-color: rgba(78, 115, 223, 0.1);
+    transform: translateX(5px);
+}
+
+.admin-sidebar .nav-link.active {
+    color: var(--admin-primary);
+    background-color: rgba(78, 115, 223, 0.15);
+    font-weight: 600;
+    border-left: 3px solid var(--admin-primary);
+}
+
+/* Admin Notifications */
+.admin-notification {
+    background: white;
+    border-left: 4px solid var(--admin-primary);
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0 0.25rem 0.25rem 0;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.admin-notification.unread {
+    background-color: rgba(78, 115, 223, 0.05);
+    border-left-color: var(--admin-warning);
+}
+
+/* Admin Activity Feed */
+.admin-activity-item {
+    padding: 1rem;
+    border-bottom: 1px solid #e3e6f0;
+    transition: background-color 0.3s ease;
+}
+
+.admin-activity-item:hover {
+    background-color: rgba(78, 115, 223, 0.05);
+}
+
+.admin-activity-item:last-child {
+    border-bottom: none;
+}
+
+.admin-activity-time {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.admin-activity-user {
+    font-weight: 600;
+    color: var(--admin-primary);
+}
+
+.admin-activity-action {
+    color: #5a5c69;
+}
+
+/* Admin Performance Metrics */
+.admin-metric-card {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.admin-metric-card:hover {
+    transform: translateY(-3px);
+}
+
+.admin-metric-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--admin-primary);
+    margin-bottom: 0.5rem;
+}
+
+.admin-metric-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-metric-change {
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.admin-metric-change.positive {
+    color: var(--admin-success);
+}
+
+.admin-metric-change.negative {
+    color: var(--admin-danger);
+}
+
+/* Admin Data Tables */
+.admin-datatable {
+    background: white;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.admin-datatable .table {
+    margin-bottom: 0;
+}
+
+.admin-datatable .table th {
+    background-color: #f8f9fc;
+    color: #5a5c69;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.8rem;
+    padding: 1rem 0.75rem;
+    border-bottom: 2px solid #e3e6f0;
+}
+
+/* Admin Filters */
+.admin-filters {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.admin-filters .form-label {
+    font-weight: 600;
+    color: #5a5c69;
+    margin-bottom: 0.5rem;
+}
+
+/* Admin Export Options */
+.admin-export-options {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+/* Admin System Status */
+.admin-system-status {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.admin-system-status .status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+.admin-system-status .status-item:last-child {
+    border-bottom: none;
+}
+
+.admin-system-status .status-label {
+    font-weight: 500;
+    color: #5a5c69;
+}
+
+.admin-system-status .status-value {
+    font-weight: 600;
+}
+
+.admin-system-status .status-value.healthy {
+    color: var(--admin-success);
+}
+
+.admin-system-status .status-value.warning {
+    color: var(--admin-warning);
+}
+
+.admin-system-status .status-value.error {
+    color: var(--admin-danger);
+}
+
+/* Responsive Admin Styles */
+@media (max-width: 768px) {
+    .admin-metric-card {
+        padding: 1.5rem 1rem;
+    }
+    
+    .admin-metric-value {
+        font-size: 2rem;
+    }
+    
+    .admin-form-section {
+        padding: 1.5rem;
+    }
+    
+    .admin-filters {
+        padding: 1rem;
+    }
+}
+
+/* Admin Loading States */
+.admin-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.admin-loading .spinner-border {
+    color: var(--admin-primary);
+}
+
+/* Admin Empty States */
+.admin-empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.admin-empty-state i {
+    font-size: 4rem;
+    color: #d1d3e2;
+    margin-bottom: 1rem;
+}
+
+.admin-empty-state h5 {
+    color: #5a5c69;
+    margin-bottom: 0.5rem;
+}
+
+.admin-empty-state p {
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+}
+

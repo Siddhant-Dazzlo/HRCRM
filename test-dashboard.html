@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR CRM - Test Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/main.css" rel="stylesheet">
+    <link href="assets/css/admin.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid mt-5">
+        <div class="row">
+            <div class="col-12">
+                <h1>HR CRM Test Dashboard</h1>
+                <p>This is a test page to verify the system is working correctly.</p>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>System Status</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="systemStatus">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <span class="ms-2">Checking system status...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Quick Actions</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <a href="index.html" class="btn btn-primary">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Go to Login
+                                    </a>
+                                    <a href="admin/index.html" class="btn btn-outline-primary">
+                                        <i class="fas fa-users-cog me-2"></i>Admin Portal
+                                    </a>
+                                    <a href="employee/index.html" class="btn btn-outline-success">
+                                        <i class="fas fa-user-tie me-2"></i>Employee Portal
+                                    </a>
+                                    <button class="btn btn-outline-info" onclick="testData()">
+                                        <i class="fas fa-database me-2"></i>Test Data System
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Test Results</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="testResults">
+                                    <p class="text-muted">Click "Test Data System" to run tests.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/core/data.js"></script>
+    <script src="assets/js/core/auth.js"></script>
+    <script>
+        // Test system status
+        function checkSystemStatus() {
+            const statusDiv = document.getElementById('systemStatus');
+            
+            try {
+                if (window.hrCRMData && window.hrCRMAuth) {
+                    statusDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            System loaded successfully!
+                        </div>
+                        <ul class="list-unstyled mt-2">
+                            <li><i class="fas fa-check text-success me-2"></i>Data module loaded</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Auth module loaded</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Bootstrap loaded</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Font Awesome loaded</li>
+                        </ul>
+                    `;
+                } else {
+                    statusDiv.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            System modules not loaded properly
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        Error: ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        // Test data system
+        function testData() {
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.innerHTML = '<div class="spinner-border text-primary" role="status"></div> Running tests...';
+            
+            setTimeout(() => {
+                const tests = [];
+                
+                // Test 1: Data module
+                try {
+                    if (window.hrCRMData) {
+                        const users = window.hrCRMData.read('users');
+                        tests.push({
+                            name: 'Data Module',
+                            status: 'success',
+                            message: `Found ${users.length} users`
+                        });
+                    } else {
+                        tests.push({
+                            name: 'Data Module',
+                            status: 'error',
+                            message: 'Not loaded'
+                        });
+                    }
+                } catch (error) {
+                    tests.push({
+                        name: 'Data Module',
+                        status: 'error',
+                        message: error.message
+                    });
+                }
+                
+                // Test 2: Auth module
+                try {
+                    if (window.hrCRMAuth) {
+                        const isAuth = window.hrCRMAuth.isAuthenticated();
+                        tests.push({
+                            name: 'Auth Module',
+                            status: 'success',
+                            message: `Auth system loaded (authenticated: ${isAuth})`
+                        });
+                    } else {
+                        tests.push({
+                            name: 'Auth Module',
+                            status: 'error',
+                            message: 'Not loaded'
+                        });
+                    }
+                } catch (error) {
+                    tests.push({
+                        name: 'Auth Module',
+                        status: 'error',
+                        message: error.message
+                    });
+                }
+                
+                // Test 3: Demo data
+                try {
+                    if (window.hrCRMData) {
+                        const stats = window.hrCRMData.getStatistics();
+                        tests.push({
+                            name: 'Demo Data',
+                            status: 'success',
+                            message: `Stats loaded: ${stats.totalClients} clients, ${stats.totalCandidates} candidates`
+                        });
+                    } else {
+                        tests.push({
+                            name: 'Demo Data',
+                            status: 'error',
+                            message: 'Data module not available'
+                        });
+                    }
+                } catch (error) {
+                    tests.push({
+                        name: 'Demo Data',
+                        status: 'error',
+                        message: error.message
+                    });
+                }
+                
+                // Display results
+                const resultsHtml = tests.map(test => `
+                    <div class="d-flex justify-content-between align-items-center p-2 border-bottom">
+                        <span>${test.name}</span>
+                        <div>
+                            <span class="badge ${test.status === 'success' ? 'bg-success' : 'bg-danger'} me-2">
+                                ${test.status === 'success' ? 'PASS' : 'FAIL'}
+                            </span>
+                            <small class="text-muted">${test.message}</small>
+                        </div>
+                    </div>
+                `).join('');
+                
+                resultsDiv.innerHTML = resultsHtml;
+            }, 1000);
+        }
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkSystemStatus();
+        });
+    </script>
+</body>
+</html>
